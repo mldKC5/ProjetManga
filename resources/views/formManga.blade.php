@@ -1,7 +1,7 @@
 @extends("layouts.master")
 
 @section('content')
-    <form method="POST" action=" ">
+    <form method="POST" action="{{ route('validManga') }}" enctype="multipart/form-data">
         {{ csrf_field() }}
 
         <h1>@if ($manga->id_manga)Fiche @else Ajout @endif d'un employé<</h1>
@@ -29,7 +29,7 @@
             <div class="form-group">
                 <label class="col-md-3">Dessinateur : </label>
                 <div class="col-md-6">
-                    <select class="form-select" name="genre">
+                    <select class="form-select" name="dess">
                         <option value="" disabled selected>Sélectionnez un dessinateur</option>
                         @foreach($dessinateurs as $dessinateur)
                             <option value="{{ $dessinateur->id_dessinateur }}">
@@ -43,7 +43,7 @@
             <div class="form-group">
                 <label class="col-md-3">Scénaristes : </label>
                 <div class="col-md-6">
-                    <select class="form-select" name="genre">
+                    <select class="form-select" name="scen">
                         <option value="" disabled selected>Sélectionnez un scénariste</option>
                         @foreach($scenaristes as $scenariste)
                             <option value="{{ $scenariste->id_scenariste }}">
@@ -61,7 +61,14 @@
                 </div>
             </div>
 
-            <hr>
+            <div class="form-group">
+                <label class="col-md-3">Couverture : </label>
+                <div class="col-md-6">
+                    <input type="hidden" name="MAX_FILE_SIZE" value="204800">
+                    <input type="file" accept="image/*" name="couv" class="form-control">
+                </div>
+            </div>
+
             <div class="form-group">
                 <div class="col-md-12 col-md-offset-3">
                     <button type="submit" class="btn btn-primary">

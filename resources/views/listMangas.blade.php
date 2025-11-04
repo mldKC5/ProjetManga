@@ -25,7 +25,7 @@
                 <td>{{$manga->nom_scenariste}}</td>
                 <td>{{$manga->prix}}</td>
                 <td>
-                    <a href="{{url('/editerManga/'.$manga->id_manga)}}"><i class="bi bi-pencil"></i></a>
+                    <a href="{{route('editManga'.$manga->id_manga)}}"><i class="bi bi-pencil"></i></a>
                 </td>
                 <td>
                     <a onclick="return confirm('Supprimer ce manga ?')"

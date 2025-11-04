@@ -13,3 +13,4 @@ Route::get('/ajouterManga', [MangaController::class, 'addManga'])->name('addMang
 Route::post('/validerManga', [MangaController::class, 'validManga'])->name('validManga');
 
 Route::get('/editerManga/{id}', [MangaController::class, 'editManga'])->name('editManga');
+
