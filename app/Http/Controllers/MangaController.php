@@ -47,8 +47,13 @@ class MangaController extends Controller
     public function validManga(Request $request){
         try {
             $service = new MangaService();
-            $manga = new Manga();
+            $id = $request->input('id');
+            if ($id) {
 
+                $manga = $service-> getManga($id);
+            }else{
+                $manga = new Manga();
+            }
             $manga->titre=$request->input('titre');
             $manga->id_genre=$request->input('genre');
             $manga->id_dessinateur=$request->input('dess');
@@ -67,6 +72,43 @@ class MangaController extends Controller
         }
     }
 
+    public function editManga($id)
+    {
+        try {
+        $serviceG = new GenreService();
+        $genres = $serviceG->getListGenres();
+        $serviceD = new DessinateurService();
+        $dessinateurs = $serviceD->getListDessinateur();
+        $serviceS = new ScenaristeService();
+        $scenaristes = $serviceS->getListScenariste();
+        $serviceM = new MangaService();
+        $manga=$serviceM->getManga($id);
+        return view('formManga', compact('genres','dessinateurs','scenaristes','manga'));
+        }catch (Exception $exception){
+            return view('error', compact('exception'));
+        }
+    }
 
+    public function removeManga($id)
+    {
+        try {
+            $service = new MangaService();
+            $service->deleteManga($id);
+            return redirect()->route('listMangas');
+        } catch (Exception $exception) {
+            return view('error', compact('exception'));
+        }
+    }
+
+    private function showManga(Manga $manga)
+    {
+        $serviceG = new GenreService();
+        $genres = $serviceG->getListGenres();
+        $serviceD = new DessinateurService();
+        $dessinateurs = $serviceD->getListDessinateur();
+        $serviceS = new ScenaristeService();
+        $scenaristes = $serviceS->getListScenariste();
+        return view('formManga', compact('manga','genres','dessinateurs','scenaristes'));
+    }
 }
 

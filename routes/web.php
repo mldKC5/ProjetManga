@@ -14,3 +14,4 @@ Route::post('/validerManga', [MangaController::class, 'validManga'])->name('vali
 
 Route::get('/editerManga/{id}', [MangaController::class, 'editManga'])->name('editManga');
 
+Route::get('supprimerManga/{id}', [MangaController::class, 'removeManga'])->name('removeManga');

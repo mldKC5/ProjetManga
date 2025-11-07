@@ -23,7 +23,15 @@ class MangaService
             throw new UserException($userMessage, $exception->getCode());
         }
     }
-
+    public function getManga($id){
+        try {
+            $manga = Manga::query()->find($id);
+            return $manga;
+        }catch (QueryException $exception){
+            $userMessage ="Une problème est survenue lors de l'envoie de l'id du manga";
+            throw new UserException($userMessage, $exception->getCode());
+        }
+    }
     public function saveManga(Manga $manga){
         try{
             $manga->save();
@@ -40,6 +48,19 @@ class MangaService
                 $userMessage = "Impossible de mettre à jour la base de donnée";
             }
             throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
+        }
+    }
+
+    public function deleteManga($id){
+        try{
+
+        $manga = Manga::query()->find($id);
+        if($manga){
+        $manga->delete();
+        }
+        }catch (QueryException $exception){
+            $userMessage = "Impossible de supprimer ce manga.";
+            throw new UserException($userMessage, $exception->getCode());
         }
     }
 }

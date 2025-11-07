@@ -25,11 +25,11 @@
                 <td>{{$manga->nom_scenariste}}</td>
                 <td>{{$manga->prix}}</td>
                 <td>
-                    <a href="{{route('editManga'.$manga->id_manga)}}"><i class="bi bi-pencil"></i></a>
+                    <a href="{{route('editManga',$manga->id_manga)}}"><i class="bi bi-pencil"></i></a>
                 </td>
                 <td>
                     <a onclick="return confirm('Supprimer ce manga ?')"
-                       href="{{url('/')}}"><i class="bi bi-trash"></i></a>
+                       href="{{route('removeManga',$manga->id_manga)}}"><i class="bi bi-trash"></i></a>
                 </td>
             </tr>
             @endforeach
